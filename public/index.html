@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f3f6fa">
+    <title>Scan Barcode</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <main class="station">
+      <header class="page-header">
+        <p class="eyebrow">STASIUN PRODUKSI</p>
+        <h1>Scan barcode</h1>
+        <p class="description">Arahkan scanner ke barcode untuk menyimpan serial number.</p>
+      </header>
+
+      <section class="scan-panel" aria-labelledby="scan-label">
+        <label id="scan-label" for="barcode-input">Barcode</label>
+        <input
+          id="barcode-input"
+          name="barcode"
+          type="text"
+          maxlength="500"
+          placeholder="Siap untuk scan"
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+          inputmode="none"
+          autofocus
+        >
+        <p id="scan-status" class="scan-status" role="status" aria-live="polite">
+          Menunggu scan berikutnya
+        </p>
+      </section>
+
+      <section class="history" aria-labelledby="history-heading">
+        <div class="history-heading">
+          <h2 id="history-heading">Barcode berhasil discan</h2>
+          <div class="history-actions">
+            <span>Terbaru di atas</span>
+            <a id="download-csv" class="download-button" href="/api/scans.csv">Unduh semua data CSV</a>
+          </div>
+        </div>
+        <ol id="scan-list" class="scan-list" aria-live="polite"></ol>
+        <p id="empty-state" class="empty-state">Belum ada barcode yang discan.</p>
+      </section>
+    </main>
+  </body>
+</html>
